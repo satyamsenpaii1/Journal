@@ -1,25 +1,27 @@
 import datetime
-journal_notebook=open(r"C:\Users\hp\Desktop\Daily Journal\journals\journal1.txt",'a+')
+import os
+
+journal_notebook_dir=r"C:\Users\hp\Desktop\Daily Journal\journals\journal1.txt"
 
 def Write_Journal():
     print("Start your journaling here(Write 'END' in new line to stop writing):")
-    with open(r"C:\Users\hp\Desktop\Daily Journal\journals\journal1.txt",'a+') as Journal_notebook:
-        journal_notebook.seek(0,2) 
-        lines=[]
-        while True:
-            line=input()
-            if line.strip().upper()=="END":
-                break
-            lines.append(line)
+
+    lines=[]
+    while True:
+        line=input()
+        if line.strip().upper()=="END":
+            break
+        lines.append(line)
         
+    if len(lines)>=1:
         story = '\n'.join(lines)
-        journal_notebook.write('\n'+ story +'\n')
+        with open(journal_notebook_dir,'a') as f:
+            f.write('\n'+ story +'\n')
 
 def View_Journal():
-    with open(r"C:\Users\hp\Desktop\Daily Journal\journals\journal1.txt",'a+') as Journal_notebook:
-        journal_notebook.seek(0)
-        print('-'*50)
-        viewing=journal_notebook.read()
+    with open(journal_notebook_dir,'r') as f:
+        print('-'*100)
+        viewing=f.read()
         print(viewing)
 
 Write_Journal()
