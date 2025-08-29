@@ -1,0 +1,2 @@
+
+This is the first entry in the journal and i'm writing here in one of my cli python app
