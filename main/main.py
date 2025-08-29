@@ -100,20 +100,21 @@ class JOURNAL():
         else:
             print("invalid option")
         
-
-print("""1.ADD JOURNAL ENTRY
+while True:
+    print("""1.ADD JOURNAL ENTRY
 2.VIEW JOURNAL 
 3.EXIT
-""")
+    """)
 
-choice=input("CHOOSE FROM THE ABOVE OPTIONS:")
+    choice=input("CHOOSE FROM THE ABOVE OPTIONS:")
 
-if choice=='1':
-    JOURNAL.Add_entry()
-elif choice=='2':
-    JOURNAL.View_journal()
-elif choice=='3':
-    print('Exiting....')
-else:
-    print("Invalid option")
+    if choice=='1':
+        JOURNAL.Add_entry()
+    elif choice=='2':
+        JOURNAL.View_journal()
+    elif choice=='3':
+        print('Exiting....')
+        break
+    else:
+        print("Invalid option")
 
